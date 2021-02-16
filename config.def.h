@@ -64,6 +64,8 @@ static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont,
 static const char *termcmd[]  = { "kitty", NULL };
 static const char *ideacmd[]  = { "idea", NULL };
 static const char *webcmd[]   = { "chromium", NULL };
+static const char *volumeupcmd[]   = { "volume", "up", NULL };
+static const char *volumedowncmd[] = { "volume", "down", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
@@ -71,6 +73,8 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_i,      spawn,          {.v = ideacmd } },
 	{ MODKEY,                       XK_w,      spawn,          {.v = webcmd } },
+	{ MODKEY,                       XK_Up,     spawn,          {.v = volumeupcmd } },
+	{ MODKEY,                       XK_Down,   spawn,          {.v = volumedowncmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_l,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_h,      focusstack,     {.i = -1 } },
