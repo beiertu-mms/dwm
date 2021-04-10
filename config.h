@@ -61,6 +61,8 @@ static const Layout layouts[] = {
 /* commands */
 static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
+static const char *rofiruncmd[]    = { "rofi", "-show", "run", NULL };
+static const char *rofiwindowcmd[] = { "rofi", "-show", "window", NULL };
 static const char *termcmd[]  = { "kitty", NULL };
 static const char *ideacmd[]  = { "idea", NULL };
 static const char *webcmd[]   = { "chromium", NULL };
@@ -71,8 +73,9 @@ static const char *micdowncmd[]    = { "mic", "down", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ MODKEY,                       XK_d,      spawn,          {.v = dmenucmd } },
-	{ MODKEY|ShiftMask,             XK_d,      spawn,          {.v = roficmd } },
+	{ MODKEY,                       XK_d,      spawn,          {.v = rofiruncmd } },
+	{ MODKEY|ShiftMask,             XK_d,      spawn,          {.v = rofiwindowcmd } },
+	{ MODKEY|ControlMask,           XK_d,      spawn,          {.v = dmenucmd } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_i,      spawn,          {.v = ideacmd } },
 	{ MODKEY,                       XK_w,      spawn,          {.v = webcmd } },
